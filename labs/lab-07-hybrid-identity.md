@@ -1,0 +1,116 @@
+---
+layout: default
+title: "Lab 07 - Implementing and Troubleshooting Hybrid Identity"
+description: "Hands-on implementation of Microsoft Entra Connect Sync and Cloud Sync in a personal Hyper-V environment."
+permalink: /labs/lab-07-hybrid-identity/
+---
+
+# Lab 07 — Implementing and Troubleshooting Hybrid Identity
+
+**Certification:** Microsoft SC-300  
+**Category:** Identity and Access Management (IAM)  
+**Environment:** Personal Hyper-V Home Lab  
+**Status:** Core implementation completed; monitoring investigations ongoing
+
+## Project Overview
+
+As part of my Microsoft SC-300 learning journey, I implemented a hybrid identity environment connecting on-premises Active Directory Domain Services (AD DS) with Microsoft Entra ID.
+
+Rather than using the preconfigured Azure virtual machines described in the official lab, I adapted the exercise to my personal Hyper-V environment.
+
+Starting with an unconfigured Windows Server, I established the required Active Directory and DNS infrastructure and deployed a dedicated synchronization server.
+
+I implemented both **Microsoft Entra Connect Sync** and **Microsoft Entra Cloud Sync**, configuring separate synchronization scopes to explore how the two technologies can coexist.
+
+During deployment, I encountered a Group Managed Service Account (gMSA) configuration error, which required investigation into Active Directory security context, domain connectivity, and service account permissions.
+
+The core implementation was successful, with users synchronized into Microsoft Entra ID. Further investigation of synchronization logs, provisioning events, and identity lifecycle changes remains ongoing.
+
+## Project Objectives
+
+- Build an on-premises Active Directory environment using Hyper-V.
+- Integrate Active Directory with Microsoft Entra ID.
+- Implement Connect Sync and Cloud Sync with separate synchronization scopes.
+- Troubleshoot hybrid identity configuration issues.
+- Develop practical identity monitoring and security investigation skills.
+
+## Technologies Used
+
+Microsoft Hyper-V · Windows Server · Active Directory Domain Services · DNS · Microsoft Entra ID · Microsoft Entra Connect Sync · Microsoft Entra Cloud Sync · PowerShell
+
+## Reference
+
+[Microsoft SC-300 — Lab 07: Add Hybrid Identity](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_07_AddHybridIdentityWithAzureADConnect.html)
+
+
+---
+
+## Infrastructure and Architecture
+
+### Lab Environment
+
+I built the hybrid identity environment using two Windows Server virtual machines hosted on my personal Hyper-V infrastructure.
+
+Unlike the original Microsoft SC-300 lab, which provides preconfigured Azure virtual machines, my implementation required configuring the on-premises identity infrastructure.
+
+| Server | Role | Responsibilities |
+|---|---|---|
+| SERVER01 | Domain Controller | Active Directory Domain Services, DNS, user and group management |
+| SYNC01 | Synchronization Server | Microsoft Entra Connect Sync and Microsoft Entra Cloud Sync provisioning agent |
+
+### Architecture Design
+
+The on-premises Active Directory environment serves as the source for synchronized identities.
+
+SERVER01 provides directory and DNS services, while SYNC01 hosts the synchronization components responsible for integrating the on-premises directory with Microsoft Entra ID.
+
+Both synchronization technologies were retained within the same lab environment, with separate synchronization scopes to avoid conflicting object management.
+
+**Architecture diagram:** To be added after final validation.
+
+### Network and Domain Configuration
+
+Successful integration required:
+
+- Network connectivity between SYNC01 and SERVER01.
+- Correct Active Directory DNS configuration.
+- Domain membership for the synchronization server.
+- Internet connectivity to Microsoft Entra services over HTTPS.
+
+I learned that correct DNS configuration and domain authentication are foundational requirements for hybrid identity synchronization.
+
+### Technical Design Decisions
+
+**1. Local virtualization:** I used Hyper-V rather than deploying the lab's prescribed Azure virtual machines.
+
+**2. Dedicated synchronization server:** I separated domain controller responsibilities from synchronization services.
+
+**3. Dual synchronization technologies:** I implemented both Entra Connect Sync and Cloud Sync to compare their architecture and operational behavior.
+
+**4. Separate synchronization scopes:** I configured distinct object scopes to prevent overlapping synchronization responsibilities.
+
+### PowerShell Diagnostics
+
+The following commands were used or reviewed during infrastructure troubleshooting:
+
+```powershell
+# Review network and DNS configuration
+ipconfig /all
+
+# Verify domain membership
+Get-CimInstance Win32_ComputerSystem |
+    Select-Object Name, Domain, PartOfDomain
+
+# Check Active Directory secure channel
+Test-ComputerSecureChannel -Verbose
+
+# Verify HTTPS connectivity
+Test-NetConnection login.microsoftonline.com -Port 443
+```
+
+### Implementation Outcome
+
+The hybrid identity infrastructure was operational, and synchronized users were visible in Microsoft Entra ID.
+
+Both Entra Connect Sync and Cloud Sync were retained for further learning, monitoring, and troubleshooting.
+
