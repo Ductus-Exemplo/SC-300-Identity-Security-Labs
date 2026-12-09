@@ -25,6 +25,7 @@ The work is based on Microsoft's SC-300 certification labs, with additional prac
 | 05 | [Guest User Management]({{ '/labs/lab-05-guest-user-management.html' | relative_url }}) |
 | 06 | [Federated Identity Provider]({{ '/labs/lab-06-federated-identity-provider.html' | relative_url }}) |
 | 07 | [Hybrid Identity — Connect Sync and Cloud Sync]({{ '/labs/lab-07-hybrid-identity/' | relative_url }}) |
+| 08 | [Multi-Factor Authentication]({{ '/labs/lab-08-multi-factor-authentication.html' | relative_url }}) |
 
 ## Technical Focus
 
