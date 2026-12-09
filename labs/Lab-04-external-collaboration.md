@@ -1,3 +1,9 @@
+---
+layout: default
+title: "Lab 04 — Configure External Collaboration Settings"
+description: "Microsoft Entra ID user and role management"
+---
+
 # Lab 04 — Configure External Collaboration Settings
 
 **Certification:** Microsoft SC-300  

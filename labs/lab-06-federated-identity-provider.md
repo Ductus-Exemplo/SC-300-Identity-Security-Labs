@@ -1,3 +1,9 @@
+---
+layout: default
+title: "Lab 06 — Add a Federated Identity Provider"
+description: "Microsoft Entra ID user and role management"
+---
+
 # Lab 06 — Add a Federated Identity Provider
 
 **Certification:** Microsoft SC-300  

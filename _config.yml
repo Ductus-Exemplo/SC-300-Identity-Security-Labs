@@ -1,0 +1,8 @@
+title: "SC-300 Identity Security Labs"
+description: "Hands-on Identity and Access Management portfolio"
+theme: jekyll-theme-cayman
+
+url: "https://ductus-exemplo.github.io"
+baseurl: "/SC-300-Identity-Security-Labs"
+
+markdown: kramdown

@@ -1,3 +1,9 @@
+---
+layout: default
+title: "Lab 03 — Assigning Licenses Using Group Membership"
+description: "Microsoft Entra ID user and role management"
+---
+
 # Lab 03 — Assigning Licenses Using Group Membership
 
 **Certification:** Microsoft SC-300  

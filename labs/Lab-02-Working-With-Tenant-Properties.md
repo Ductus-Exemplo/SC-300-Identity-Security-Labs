@@ -1,3 +1,9 @@
+---
+layout: default
+title: "Lab 02 — Working with Tenant Properties"
+description: "Microsoft Entra ID user and role management"
+---
+
 # Lab 02 — Working with Tenant Properties
 
 **Certification:** Microsoft SC-300  

@@ -1,3 +1,9 @@
+---
+layout: default
+title: "Lab 01 — Manage User Roles"
+description: "Microsoft Entra ID user and role management"
+---
+
 # Lab 01 — Manage User Roles
 
 **Certification:** Microsoft SC-300  

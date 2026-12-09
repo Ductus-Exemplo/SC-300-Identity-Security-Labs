@@ -1,3 +1,9 @@
+---
+layout: default
+title: "Lab 05 — Add Guest Users to the Directory"
+description: "Microsoft Entra ID user and role management"
+---
+
 # Lab 05 — Add Guest Users to the Directory
 
 **Certification:** Microsoft SC-300  
