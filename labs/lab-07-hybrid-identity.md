@@ -66,8 +66,9 @@ SERVER01 provides directory and DNS services, while SYNC01 hosts the synchroniza
 
 Both synchronization technologies were retained within the same lab environment, with separate synchronization scopes to avoid conflicting object management.
 
-**Architecture diagram:** To be added after final validation.
+![Hyper-V Lab Infrastructure](../images/lab-07/hyper-v-infrastructure.png)
 
+![Active Directory OU Structure](../images/lab-07/active-directory-ou-structure.png)
 ### Network and Domain Configuration
 
 Successful integration required:
@@ -114,5 +115,73 @@ The hybrid identity infrastructure was operational, and synchronized users were 
 
 Both Entra Connect Sync and Cloud Sync were retained for further learning, monitoring, and troubleshooting.
 
-![Hyper-V Lab Infrastructure](../images/lab-07/hyper-v-infrastructure.png)
-![Active Directory OU Structure](../images/lab-07/active-directory-ou-structure.png)
+---
+
+## Hybrid Identity Synchronization Implementation
+
+### Microsoft Entra Connect Sync
+
+I implemented Microsoft Entra Connect Sync on SYNC01 to synchronize selected on-premises Active Directory identities into Microsoft Entra ID.
+
+The implementation involved:
+
+- Connecting the on-premises Active Directory environment to Microsoft Entra ID.
+- Configuring synchronization and organizational unit (OU) filtering.
+- Defining the scope of identities managed by Connect Sync.
+- Verifying synchronized user accounts in Microsoft Entra ID.
+- Reviewing the synchronization scheduler and management tools.
+
+**PowerShell commands used for synchronization administration:**
+
+```powershell
+Import-Module ADSync
+
+Get-ADSyncScheduler
+
+Start-ADSyncSyncCycle -PolicyType Delta
+```
+
+The delta synchronization command requests a synchronization cycle for changes since the previous synchronization.
+
+### Microsoft Entra Cloud Sync
+
+I extended the original SC-300 lab by implementing Microsoft Entra Cloud Sync alongside Connect Sync.
+
+This involved:
+
+- Installing the Microsoft Entra provisioning agent on SYNC01.
+- Registering the agent with Microsoft Entra ID.
+- Configuring the Group Managed Service Account (gMSA).
+- Establishing a separate synchronization scope.
+- Creating a cloud-managed synchronization configuration.
+- Verifying that selected users were synchronized into Microsoft Entra ID.
+
+Cloud Sync uses an on-premises provisioning agent while synchronization configuration and orchestration are managed through Microsoft Entra services.
+
+### Synchronization Coexistence
+
+A key technical decision was retaining both synchronization technologies for comparison and hands-on learning.
+
+I configured separate synchronization scopes so that Connect Sync and Cloud Sync would not independently manage the same directory objects.
+
+This allowed me to explore their differences in architecture, configuration, and monitoring without immediately migrating from one solution to the other.
+
+### Implementation Results
+
+The following outcomes were achieved:
+
+- Microsoft Entra Connect Sync implemented.
+- Microsoft Entra Cloud Sync implemented.
+- Both technologies retained within the Hyper-V lab.
+- Selected on-premises user accounts synchronized into Microsoft Entra ID.
+- No synchronization errors reported during the final verification.
+
+Detailed object-level monitoring, attribute-change testing, and synchronization troubleshooting remain ongoing.
+
+### Evidence
+
+![Microsoft Entra Connect Sync configuration](../images/lab-07/connect-sync-configuration.png)
+
+![Microsoft Entra Cloud Sync Agent](../images/lab-07/cloud-sync-agent.png)
+
+![Microsoft Entra Synced Users](../images/lab-07/entra-synced-users.png)
