@@ -185,3 +185,62 @@ Detailed object-level monitoring, attribute-change testing, and synchronization 
 ![Microsoft Entra Cloud Sync Agent](../images/lab-07/cloud-sync-agent.png)
 
 ![Microsoft Entra Synced Users](../images/lab-07/entra-synced-users.png)
+
+
+## Troubleshooting — Cloud Sync gMSA Configuration
+
+### Issue Encountered
+
+During Microsoft Entra Cloud Sync provisioning agent configuration, I encountered the following error:
+
+> Error while configuring permissions on gMSA. Error: Current security context is not associated with an Active Directory domain/forest.
+
+The error prevented the provisioning agent configuration from completing successfully.
+
+### Root Cause
+
+The configuration was being performed while signed into SYNC01 using a **local administrator account instead of an Active Directory domain administrative account**.
+
+Although the local account had administrative permissions on the server, it did not provide the required domain security context for configuring the Group Managed Service Account (gMSA).
+
+### Resolution
+
+I corrected the administrative security context by using an appropriate domain administrator account to complete the provisioning agent configuration.
+
+After correcting the account context, the configuration succeeded and users were successfully synchronized into Microsoft Entra ID.
+
+### Troubleshooting and Validation
+
+The investigation focused on:
+
+- Identifying the account used during provisioning agent configuration.
+- Differentiating local administrator privileges from domain administrative permissions.
+- Validating domain membership and Active Directory connectivity.
+- Reviewing the permissions required for gMSA configuration.
+
+Useful diagnostic commands included:
+
+```powershell
+whoami
+
+Get-CimInstance Win32_ComputerSystem |
+    Select-Object Name, Domain, PartOfDomain
+
+Test-ComputerSecureChannel -Verbose
+```
+
+### Key Lessons Learned
+
+- Local administrator privileges do not automatically provide Active Directory administrative permissions.
+- Hybrid identity configuration requires the correct administrative security context.
+- Group Managed Service Accounts depend on Active Directory permissions and domain infrastructure.
+- Identifying the execution context is an important first step when troubleshooting identity infrastructure.
+- Administrative privileges should be limited to the required configuration tasks.
+
+### Security Perspective
+
+Using the correct administrative identity is essential when deploying hybrid identity services.
+
+Organizations should distinguish between local, domain, and cloud administrative privileges and apply least-privilege principles to each.
+
+From a security operations perspective, unexpected privileged logons, failed service account configuration, and changes to synchronization infrastructure are important activities to investigate.
