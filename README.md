@@ -19,6 +19,7 @@ A hands-on learning portfolio documenting my progress through Microsoft's SC-300
 | 04 | [External Collaboration Settings](labs/lab-04-external-collaboration.md) | Completed |
 | 05 | [Guest USer Management](labs/lab-05-guest-user-management.md) | Completed |
 | 06 | [Federated Identity Provider](labs/lab-06-federated-identity-provider.md) | Completed |
+| 07 | [Hybrid Identity — Connect Sync and Cloud Sync](labs/lab-07-hybrid-identity.md) | Completed |
 
 ## Objective
 

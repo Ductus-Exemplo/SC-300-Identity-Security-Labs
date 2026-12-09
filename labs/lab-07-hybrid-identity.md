@@ -244,3 +244,83 @@ Using the correct administrative identity is essential when deploying hybrid ide
 Organizations should distinguish between local, domain, and cloud administrative privileges and apply least-privilege principles to each.
 
 From a security operations perspective, unexpected privileged logons, failed service account configuration, and changes to synchronization infrastructure are important activities to investigate.
+
+---
+
+## Security Perspective
+
+Hybrid identity extends the security boundary between on-premises Active Directory and Microsoft Entra ID.
+
+This implementation highlighted several important identity security considerations:
+
+- **Privileged access:** Synchronization services require appropriately scoped administrative permissions.
+- **Service account security:** Group Managed Service Accounts reduce reliance on manually managed service account passwords.
+- **Synchronization scope:** Incorrect configuration may result in unintended identity synchronization or conflicting management of directory objects.
+- **Infrastructure security:** Domain controllers and synchronization servers are critical identity infrastructure requiring appropriate protection and monitoring.
+- **Identity lifecycle:** Changes to on-premises user accounts can affect synchronized cloud identities and potentially downstream access.
+
+### SOC and Identity Security Relevance
+
+From a security operations perspective, activities worth monitoring include:
+
+- Unexpected changes to synchronization configurations.
+- Unauthorized modifications to privileged or synchronized accounts.
+- Provisioning failures and unexpected account changes.
+- Suspicious administrative logons to synchronization infrastructure.
+- Changes to synchronization service accounts and permissions.
+
+This reinforced the importance of correlating on-premises identity events with Microsoft Entra ID activity.
+
+## Synchronization Monitoring
+
+Following implementation, I began exploring the tools available for investigating synchronization activity.
+
+| Tool | Investigation Purpose |
+|---|---|
+| Microsoft Entra audit logs | Administrative and directory configuration changes |
+| Microsoft Entra provisioning logs | Cloud Sync object-level provisioning activity |
+| Synchronization Service Manager | Connect Sync imports, synchronization, exports, and errors |
+| Windows Event Viewer | Local service and operational events |
+| PowerShell | Connectivity, configuration, and synchronization diagnostics |
+
+### Key Learning
+
+Administrative audit logs and synchronization provisioning logs serve different purposes.
+
+For example, an audit log may record a synchronization configuration change, while a provisioning log may provide details about how an individual user object was processed.
+
+I identified these monitoring capabilities for further investigation. Detailed object-level synchronization tracing remains an ongoing learning activity.
+
+## Implementation Results
+
+The following outcomes were achieved:
+
+- Built a hybrid identity lab using personal Hyper-V infrastructure.
+- Configured Active Directory Domain Services and DNS.
+- Implemented Microsoft Entra Connect Sync and Cloud Sync.
+- Established separate synchronization scopes.
+- Resolved a Cloud Sync gMSA configuration error caused by using a local rather than an appropriate domain administrative account.
+- Successfully synchronized on-premises users into Microsoft Entra ID.
+- Verified synchronization without reported errors at the final validation point.
+
+## Future Improvements
+
+The following activities are planned but have not yet been completed:
+
+- Investigate individual user provisioning events.
+- Trace attribute changes through Connect Sync and Cloud Sync.
+- Test group membership and password synchronization.
+- Examine agent trace logs and synchronization errors.
+- Deploy a Windows 11 virtual machine and configure hybrid join.
+- Explore Conditional Access policies using device identity.
+- Investigate migration of selected users between synchronization technologies.
+
+## Personal Reflection
+
+Adapting the original SC-300 lab to my own Hyper-V environment required me to understand the infrastructure supporting hybrid identity.
+
+The gMSA configuration issue demonstrated the importance of administrative security context and structured troubleshooting.
+
+Implementing both synchronization technologies also helped me understand the relationship between on-premises Active Directory and Microsoft Entra ID.
+
+The next learning objective is to move beyond confirming successful synchronization and develop the ability to investigate individual identity changes throughout the synchronization process.
