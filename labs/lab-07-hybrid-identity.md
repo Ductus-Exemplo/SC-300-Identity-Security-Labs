@@ -114,3 +114,5 @@ The hybrid identity infrastructure was operational, and synchronized users were 
 
 Both Entra Connect Sync and Cloud Sync were retained for further learning, monitoring, and troubleshooting.
 
+![Hyper-V Lab Infrastructure](../images/lab-07/hyper-v-infrastructure.png)
+![Active Directory OU Structure](../images/lab-07/active-directory-ou-structure.png)
