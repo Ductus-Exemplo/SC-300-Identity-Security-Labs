@@ -72,6 +72,15 @@ Microsoft Entra sign-in logs and Conditional Access details can provide evidence
 - Investigate the original Office application visibility issue.
 - Compare Conditional Access MFA with legacy per-user MFA configurations.
 
+## Evidence
+
+![Conditional Access policy configuration](../images/lab-08/lab-08-conditional-access.png)
+
+![Guest authentication method registration](../images/lab-08/lab-08-mfa-registration.png)
+
+![Entra sign-in log showing successful MFA](../images/lab-08/lab-08-signin-success.png)
+
+
 ## Reference
 
 [Microsoft SC-300 — Lab 08: Enable Multi-Factor Authentication](https://microsoftlearning.github.io/SC-300-Identity-and-Access-Administrator/Instructions/Labs/Lab_08_EnableAzureADMultiFactorAuthentication.html)
